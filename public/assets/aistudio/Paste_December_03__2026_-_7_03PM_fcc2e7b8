@@ -1,0 +1,1387 @@
+# COMPLETE ADVANCED APPLICATION DEVELOPMENT PROMPT
+# STUDENT MANAGEMENT SYSTEM
+
+You are a senior full-stack software developer, software architect, UI/UX designer, database engineer, and quality assurance specialist.
+
+Your task is to design and develop a complete, professional, modern, advanced-level Student Management System web application.
+
+The application must be fully functional, responsive, secure, easy to use, and suitable for a Pearson HND Level 5 Unit 22 Application Development assignment.
+
+IMPORTANT: Use my uploaded reference image as the primary UI/UX design inspiration. Maintain the same professional purple and navy blue visual identity, graduation-cap branding, dashboard cards, sidebar navigation, mobile layout, and modern education management design.
+
+Do not create just a static dashboard. Build a complete working application with functional forms, buttons, navigation, calculations, database operations, reports, validation, and user management.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+Application Name: Student Management System
+
+Tagline: Manage • Organize • Succeed
+
+Application Type: Web-Based Student Management Application
+
+Target Users:
+- School administrators
+- College administrators
+- Teachers
+- Students
+- Academic staff
+- Management staff
+
+Main Purpose:
+
+Develop an application that allows educational institutions to manage student information, attendance, academic performance, courses, classes, examination results, and reports from one centralized system.
+
+The system should reduce manual paperwork, improve record accuracy, save time, and make student information easier to manage.
+
+Main objectives:
+1. Manage student information.
+2. Maintain student academic records.
+3. Track daily attendance.
+4. Record examination marks.
+5. Calculate grades and percentages.
+6. Generate student reports.
+7. Manage courses and classes.
+8. Manage teachers and staff.
+9. Provide role-based access.
+10. Generate useful academic statistics.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use modern web development technologies.
+
+Frontend:
+- React
+- TypeScript
+- HTML5
+- CSS3
+- Tailwind CSS
+- Lucide React Icons
+
+Charts:
+- Recharts
+
+Routing:
+- React Router
+
+Database:
+- Firebase Firestore when configured.
+
+Authentication:
+- Firebase Authentication when configured.
+
+Initial Development:
+- LocalStorage-based data persistence as a working fallback.
+
+Additional:
+- CSV export
+- PDF report generation
+- Responsive design
+- Form validation
+- Reusable React components
+
+Important:
+
+The application must work without Firebase configuration by using a clearly identified local demonstration mode.
+
+Do not create fake backend connections or claim that Firebase is connected without valid configuration.
+
+Design the architecture so Firebase can be integrated without rebuilding the entire application.
+
+---
+
+# 3. PROFESSIONAL UI/UX DESIGN
+
+Use my uploaded reference image as the design guide.
+
+Design a premium education management dashboard.
+
+Color palette:
+
+Primary Purple: #5B21B6
+
+Secondary Purple: #6D28D9
+
+Dark Navy: #111827
+
+Background: #F5F3FF
+
+White: #FFFFFF
+
+Blue: #2563EB
+
+Green: #16A34A
+
+Orange: #F59E0B
+
+Red: #DC2626
+
+Gold Accent: #FACC15
+
+Design requirements:
+- Modern professional dashboard.
+- Purple gradient navigation.
+- Dark navy desktop sidebar.
+- White dashboard cards.
+- Rounded corners.
+- Soft shadows.
+- Clean typography.
+- Professional icons.
+- Smooth transitions.
+- Clear navigation.
+- Consistent spacing.
+- Accessible color contrast.
+- Interactive charts.
+- Responsive tables.
+- Professional login page.
+
+Desktop:
+Use a fixed or collapsible left sidebar and top navigation bar.
+
+Mobile:
+Use a responsive menu or bottom navigation.
+
+Make the application look excellent on Windows 11, laptops, tablets, and mobile phones.
+
+Do not reproduce incorrect or distorted text from the reference image.
+
+---
+
+# 4. APPLICATION LOGO AND BRANDING
+
+Create a professional logo concept containing:
+
+- Graduation cap
+- Open book
+- Academic symbol
+- Gold accent
+
+Application name:
+
+Student Management System
+
+Tagline:
+
+Manage • Organize • Succeed
+
+Use the logo on:
+- Login page
+- Registration page
+- Sidebar
+- Dashboard
+- Mobile navigation
+- Browser favicon
+
+Keep branding consistent throughout the application.
+
+---
+
+# 5. AUTHENTICATION SYSTEM
+
+Create a complete authentication interface.
+
+## Login Page
+
+Fields:
+- Email address
+- Password
+- Show/hide password
+- Remember me
+- Login button
+- Forgot password
+- Create account link
+
+## Registration Page
+
+Fields:
+- Full name
+- Email
+- Password
+- Confirm password
+- User role where permitted
+- Create account button
+
+## Authentication Features
+
+- Email validation.
+- Password validation.
+- Required-field validation.
+- Confirm password validation.
+- Login error messages.
+- Successful login notifications.
+- Logout functionality.
+- Session management.
+- Protected application pages.
+
+Security requirements:
+- Never store passwords in plain text.
+- Never allow users to assign themselves administrator privileges.
+- Use Firebase Authentication for real authentication when configured.
+- In local demonstration mode, clearly label authentication as a prototype and do not present it as production-secure authentication.
+
+---
+
+# 6. ROLE-BASED ACCESS CONTROL
+
+Create three main user roles.
+
+## Administrator
+
+The administrator can:
+- View the complete dashboard.
+- Add students.
+- Edit student information.
+- Delete student records.
+- Manage teachers.
+- Manage courses.
+- Manage classes.
+- Manage attendance.
+- Manage examinations.
+- Manage marks and grades.
+- Generate reports.
+- Manage users.
+- Configure application settings.
+
+## Teacher
+
+The teacher can:
+- View assigned students.
+- View assigned classes.
+- Record attendance.
+- Add examination marks.
+- Edit permitted academic records.
+- View student performance.
+- Generate class reports.
+
+## Student
+
+The student can:
+- View personal profile.
+- View attendance records.
+- View examination results.
+- View grades.
+- View academic performance.
+- View announcements.
+- Update permitted profile information.
+
+Enforce permissions in the application logic and backend security rules where Firebase is used.
+
+Do not rely only on hiding buttons in the frontend.
+
+---
+
+# 7. ADMIN DASHBOARD
+
+Create a premium dashboard inspired by the uploaded reference image.
+
+Heading:
+
+Welcome Back, Administrator!
+
+Subtitle:
+
+Here's your academic overview.
+
+Display summary cards:
+
+1. Total Students
+2. Present Today
+3. Attendance Rate
+4. Average Marks
+5. Total Teachers
+6. Active Courses
+7. Total Classes
+8. Pending Admissions
+
+All statistics must be calculated from actual stored records.
+
+Example demonstration figures:
+- Total Students: 120
+- Present Today: 105
+- Attendance Rate: 87.5%
+- Average Marks: 78.4%
+
+Clearly identify demonstration data and calculate actual values when real records are entered.
+
+## Dashboard Charts
+
+Create the following interactive charts:
+
+Student Overview:
+- Undergraduate
+- Postgraduate
+- Other categories, where applicable
+
+Attendance Overview:
+- Present
+- Absent
+- Late
+- Excused
+
+Student Performance:
+- Average marks by course.
+- Average marks by class.
+- Monthly academic performance.
+
+Student Enrollment:
+- Monthly admission trends.
+- Enrollment comparisons.
+
+## Recent Activities
+
+Show:
+- Recently registered students.
+- Latest attendance records.
+- Recently added marks.
+- Recent announcements.
+
+## Quick Actions
+
+Provide buttons:
+- Add Student
+- Add Teacher
+- Take Attendance
+- Add Marks
+- Add Course
+- View Reports
+
+Every button must navigate to the correct page or open a working form.
+
+---
+
+# 8. STUDENT MANAGEMENT MODULE
+
+Create a complete Student Management System.
+
+## Add Student
+
+Form fields:
+
+Personal Information:
+- Student ID (automatically generated and unique)
+- Full Name
+- Profile Photo
+- Gender
+- Date of Birth
+- Phone Number
+- Email Address
+- Home Address
+
+Academic Information:
+- Admission Number
+- Roll Number
+- Course
+- Class
+- Section
+- Academic Year
+- Admission Date
+- Student Status
+
+Parent/Guardian Information:
+- Parent Name
+- Parent Contact
+- Guardian Email
+- Emergency Contact
+
+Additional:
+- Previous School
+- Medical or accessibility notes, only when necessary and authorized.
+
+## Student Management Features
+
+- Add student.
+- View student.
+- Edit student.
+- Delete student.
+- Search student.
+- Filter student.
+- Sort student records.
+- Upload student photo.
+- View complete student profile.
+- Change student status.
+- Export student list.
+
+Student statuses:
+- Active
+- Inactive
+- Graduated
+- Suspended
+- Transferred
+
+## Student Records Table
+
+Columns:
+- Photo
+- Student ID
+- Student Name
+- Roll Number
+- Course
+- Class
+- Email
+- Status
+- Actions
+
+Actions:
+- View
+- Edit
+- Delete
+
+Add pagination for large student records.
+
+Prevent duplicate student IDs and admission numbers.
+
+---
+
+# 9. TEACHER MANAGEMENT MODULE
+
+Create a complete Teacher Management section.
+
+Teacher registration fields:
+- Teacher ID
+- Full Name
+- Profile Photo
+- Email
+- Phone Number
+- Address
+- Qualification
+- Specialization
+- Assigned Courses
+- Assigned Classes
+- Joining Date
+- Employment Status
+
+Features:
+- Add teacher.
+- Edit teacher.
+- View teacher profile.
+- Delete teacher.
+- Search teacher.
+- Assign courses.
+- Assign classes.
+- View teacher workload.
+- Export teacher records.
+
+---
+
+# 10. COURSE MANAGEMENT MODULE
+
+Create a Course Management section.
+
+Course fields:
+- Course ID
+- Course Name
+- Course Code
+- Description
+- Duration
+- Department
+- Assigned Teacher
+- Course Status
+
+Features:
+- Add course.
+- Edit course.
+- Delete course.
+- View course details.
+- Search courses.
+- Assign students.
+- Assign teachers.
+- View enrolled students.
+
+Example courses:
+- Computer Science
+- Software Engineering
+- Information Technology
+- Business Management
+- Accounting
+- General Computing
+
+---
+
+# 11. CLASS AND SECTION MANAGEMENT
+
+Create a class management module.
+
+Fields:
+- Class ID
+- Class Name
+- Section
+- Academic Year
+- Assigned Teacher
+- Course
+- Classroom
+- Maximum Capacity
+
+Features:
+- Create classes.
+- Edit classes.
+- Delete classes.
+- Assign teachers.
+- Enroll students.
+- View class lists.
+- Search classes.
+- View class statistics.
+
+Prevent invalid enrollment beyond configured class capacity.
+
+---
+
+# 12. ATTENDANCE MANAGEMENT SYSTEM
+
+Create a complete daily attendance system.
+
+Attendance statuses:
+- Present
+- Absent
+- Late
+- Excused
+
+Attendance page features:
+- Select academic year.
+- Select class.
+- Select course where applicable.
+- Select date.
+- Display enrolled students.
+- Mark attendance.
+- Save attendance.
+- Edit attendance with permission.
+- View attendance history.
+
+Attendance table:
+
+- Student ID
+- Student Name
+- Roll Number
+- Date
+- Status
+- Remarks
+- Actions
+
+## Attendance Dashboard
+
+Display:
+- Total enrolled students.
+- Present students.
+- Absent students.
+- Late students.
+- Excused students.
+- Attendance percentage.
+
+Calculation:
+
+Attendance Rate = (Present Students / Eligible Enrolled Students) × 100
+
+Use a clearly defined calculation that handles excused absences consistently.
+
+## Attendance Reports
+
+Generate:
+- Daily attendance report.
+- Weekly attendance report.
+- Monthly attendance report.
+- Student attendance history.
+- Class attendance report.
+
+Allow CSV and printable PDF exports.
+
+Prevent duplicate attendance entries for the same student, class, and date.
+
+---
+
+# 13. EXAMINATION MANAGEMENT
+
+Create an Examination Management module.
+
+Exam fields:
+- Exam ID
+- Exam Name
+- Course
+- Class
+- Subject
+- Examination Date
+- Total Marks
+- Passing Marks
+- Academic Year
+- Exam Type
+
+Exam types:
+- Quiz
+- Assignment
+- Midterm
+- Final Examination
+- Practical Examination
+
+Features:
+- Create examination.
+- Edit examination.
+- Delete examination.
+- View examination.
+- Assign students.
+- Set maximum marks.
+- Set passing marks.
+- View examination schedules.
+
+---
+
+# 14. MARKS AND GRADING SYSTEM
+
+Create a complete Marks Management section.
+
+Fields:
+- Student ID
+- Student Name
+- Course
+- Subject
+- Examination
+- Obtained Marks
+- Total Marks
+- Percentage
+- Grade
+- Remarks
+
+Calculation:
+
+Percentage = (Obtained Marks / Total Marks) × 100
+
+Create a configurable grading system.
+
+Example default grading scale:
+
+- A+: 90–100%
+- A: 80–89%
+- B: 70–79%
+- C: 60–69%
+- D: 50–59%
+- F: Below 50%
+
+Allow administrators to configure grading boundaries.
+
+Features:
+- Enter marks.
+- Edit marks.
+- View marks.
+- Calculate percentages.
+- Calculate grades.
+- Identify pass or fail.
+- View student results.
+- Generate result sheets.
+- Export marks.
+
+Validate that obtained marks cannot exceed total marks or be negative.
+
+---
+
+# 15. STUDENT PERFORMANCE REPORTS
+
+Create an advanced academic performance module.
+
+Display:
+- Student academic progress.
+- Subject-wise marks.
+- Average percentage.
+- Grade distribution.
+- Examination history.
+- Attendance percentage.
+- Pass/fail status.
+
+Create performance charts:
+- Subject performance.
+- Examination comparison.
+- Monthly performance.
+- Class average comparison.
+
+Generate individual student report cards.
+
+Report card should contain:
+- Institution name.
+- Student name.
+- Student ID.
+- Class and course.
+- Subject names.
+- Obtained marks.
+- Total marks.
+- Percentage.
+- Grades.
+- Attendance summary.
+- Overall result.
+
+Allow report card printing and PDF export.
+
+---
+
+# 16. FEES MANAGEMENT MODULE
+
+Create a basic educational fee management module.
+
+Fee fields:
+- Fee ID
+- Student ID
+- Student Name
+- Fee Type
+- Total Amount
+- Paid Amount
+- Remaining Amount
+- Payment Date
+- Due Date
+- Payment Status
+
+Fee types:
+- Admission Fee
+- Tuition Fee
+- Examination Fee
+- Library Fee
+- Other Charges
+
+Calculation:
+
+Remaining Amount = Total Fee - Paid Amount
+
+Payment statuses:
+- Paid
+- Partially Paid
+- Unpaid
+- Overdue
+
+Features:
+- Record fee payment.
+- Edit fee records.
+- View payment history.
+- Search fee records.
+- Filter outstanding fees.
+- Generate fee receipts.
+- Generate fee reports.
+
+This module is for recording educational fee payments only. Do not implement real payment processing or claim that payments have been received externally.
+
+---
+
+# 17. TIMETABLE MANAGEMENT
+
+Create a timetable module.
+
+Fields:
+- Class
+- Course
+- Subject
+- Teacher
+- Day
+- Start Time
+- End Time
+- Classroom
+
+Features:
+- Create timetable.
+- Edit timetable.
+- Delete timetable.
+- View weekly timetable.
+- Filter by class.
+- Filter by teacher.
+- Display student timetable.
+- Detect conflicting teacher or classroom schedules.
+
+---
+
+# 18. ANNOUNCEMENT AND NOTIFICATION MODULE
+
+Create an announcements page.
+
+Administrators can:
+- Create announcements.
+- Edit announcements.
+- Delete announcements.
+- Publish announcements.
+- Set publication dates.
+
+Teachers can view announcements.
+
+Students can view announcements relevant to them.
+
+Examples:
+- Examination timetable published.
+- New semester registration.
+- Holiday notification.
+- Assignment submission reminder.
+- Academic results announced.
+
+Create in-app notification badges and unread notification counts.
+
+Do not claim email or push notifications work unless the relevant service is configured.
+
+---
+
+# 19. SEARCH AND FILTER SYSTEM
+
+Implement a global student search feature.
+
+Search by:
+- Student name.
+- Student ID.
+- Admission number.
+- Roll number.
+- Course.
+- Class.
+- Email.
+
+Add filters for:
+- Student status.
+- Course.
+- Class.
+- Academic year.
+- Admission date.
+
+Also provide search and filtering on teachers, courses, attendance, marks, and fees pages.
+
+---
+
+# 20. REPORTS AND ANALYTICS
+
+Create a central Reports module.
+
+Report categories:
+
+1. Student Enrollment Report.
+2. Attendance Report.
+3. Academic Performance Report.
+4. Examination Results Report.
+5. Teacher Report.
+6. Course Report.
+7. Fee Collection Report.
+8. Class Performance Report.
+
+Report filters:
+- Today
+- This Week
+- This Month
+- Last Month
+- This Year
+- Custom Date Range
+
+Export formats:
+- CSV
+- PDF
+- Print
+
+All reports must use actual stored records and respect the selected filters.
+
+---
+
+# 21. USER MANAGEMENT
+
+Administrator-only module.
+
+Features:
+- Create user accounts.
+- Assign roles.
+- Edit user details.
+- Activate accounts.
+- Deactivate accounts.
+- View users.
+- Search users.
+- Manage permissions.
+
+Roles:
+- Administrator
+- Teacher
+- Student
+
+Create an audit log for important administrative actions where practical.
+
+Do not expose sensitive authentication credentials.
+
+---
+
+# 22. SETTINGS AND PROFILE
+
+Create a professional Settings page.
+
+Profile settings:
+- Full Name
+- Email
+- Profile Photo
+- Phone Number
+- Address
+
+Application settings:
+- Institution Name
+- Institution Logo
+- Academic Year
+- Default Grading System
+- Date Format
+- Theme
+- Notification Preferences
+
+Theme:
+- Light Mode
+- Dark Mode
+
+Provide:
+- Update Profile
+- Change Password through configured authentication
+- Save Settings
+- Logout
+
+---
+
+# 23. DATABASE STRUCTURE
+
+Design a clean database schema.
+
+Create the following collections or equivalent data models:
+
+Users:
+- id
+- fullName
+- email
+- role
+- status
+- createdAt
+
+Students:
+- id
+- studentId
+- admissionNumber
+- fullName
+- photo
+- gender
+- dateOfBirth
+- email
+- phone
+- address
+- guardianInformation
+- courseId
+- classId
+- academicYear
+- admissionDate
+- status
+
+Teachers:
+- id
+- teacherId
+- fullName
+- email
+- phone
+- qualification
+- specialization
+- assignedCourses
+- assignedClasses
+- joiningDate
+- status
+
+Courses:
+- id
+- courseCode
+- courseName
+- description
+- duration
+- department
+- teacherId
+- status
+
+Classes:
+- id
+- className
+- section
+- academicYear
+- teacherId
+- courseId
+- capacity
+
+Attendance:
+- id
+- studentId
+- classId
+- date
+- status
+- remarks
+- recordedBy
+
+Examinations:
+- id
+- examName
+- examType
+- courseId
+- classId
+- subject
+- examDate
+- totalMarks
+- passingMarks
+
+Marks:
+- id
+- studentId
+- examinationId
+- subject
+- obtainedMarks
+- totalMarks
+- percentage
+- grade
+- remarks
+
+Fees:
+- id
+- studentId
+- feeType
+- totalAmount
+- paidAmount
+- remainingAmount
+- dueDate
+- paymentDate
+- status
+
+Timetable:
+- id
+- classId
+- courseId
+- teacherId
+- subject
+- day
+- startTime
+- endTime
+- classroom
+
+Announcements:
+- id
+- title
+- description
+- targetRole
+- publicationDate
+- status
+
+Notifications:
+- id
+- userId
+- title
+- message
+- readStatus
+- createdAt
+
+Maintain relationships using consistent IDs.
+
+Use timestamps for record creation and updates.
+
+---
+
+# 24. DATA PERSISTENCE
+
+Implement a reusable data storage service.
+
+Local demonstration mode must support:
+- Adding records.
+- Reading records.
+- Updating records.
+- Deleting records.
+- Saving records after refresh.
+- Loading existing records.
+- Handling empty data.
+- Handling corrupted stored data safely.
+
+Do not overwrite existing data when loading sample data.
+
+Add a clearly labeled sample-data option.
+
+Add a clear-demo-data option with confirmation.
+
+For Firebase:
+- Use Firebase Authentication.
+- Use Cloud Firestore.
+- Configure role-based access.
+- Implement security rules.
+- Restrict users to authorized records.
+- Use proper error handling.
+
+---
+
+# 25. SAMPLE DEMONSTRATION DATA
+
+Provide optional realistic demonstration records.
+
+Example:
+
+Students:
+- Ayesha Khan – Computer Science
+- Ali Raza – Software Engineering
+- Sara Ahmed – Information Technology
+- Usman Tariq – Computer Science
+
+Teachers:
+- Ahmed Khan – Computer Science
+- Fatima Ali – Information Technology
+
+Courses:
+- Computer Science
+- Software Engineering
+- Information Technology
+- Business Management
+
+Example dashboard:
+- Total Students: 120
+- Present Today: 105
+- Attendance Rate: 87.5%
+- Average Marks: 78.4%
+
+Use demonstration data only when explicitly loaded.
+
+Never mix demonstration statistics with actual records without clearly identifying them.
+
+---
+
+# 26. SECURITY AND PRIVACY
+
+Implement:
+- Input validation.
+- Permission checks.
+- Protected routes.
+- Secure authentication.
+- Database access restrictions.
+- Safe error messages.
+- Unique student identifiers.
+- Duplicate record prevention.
+- Confirmation before deletion.
+- Appropriate handling of student information.
+
+Never expose passwords or secret API keys.
+
+Do not store passwords in plain text.
+
+Use appropriate access rules for students, teachers, and administrators.
+
+Protect personal and academic records.
+
+---
+
+# 27. ACCESSIBILITY
+
+Follow accessibility best practices.
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Proper input labels.
+- Accessible buttons.
+- Screen-reader-friendly icons.
+- Readable text.
+- Good color contrast.
+- Responsive forms.
+- Clear error messages.
+
+---
+
+# 28. RESPONSIVE DESIGN
+
+Test the application at:
+
+- Desktop: 1440px
+- Laptop: 1366px
+- Tablet: 1024px
+- Tablet portrait: 768px
+- Mobile: 390px
+- Small mobile: 360px
+
+Requirements:
+- Sidebar collapses on smaller screens.
+- Tables adapt to mobile.
+- Cards stack vertically.
+- Forms fit mobile screens.
+- Charts resize correctly.
+- Navigation remains accessible.
+- Buttons are touch-friendly.
+
+The application must work smoothly in Chrome on Windows 11 and modern mobile browsers.
+
+---
+
+# 29. PROJECT FOLDER STRUCTURE
+
+Use a clean modular architecture.
+
+src/
+  components/
+    Sidebar.tsx
+    Navbar.tsx
+    DashboardCard.tsx
+    DataTable.tsx
+    StudentForm.tsx
+    TeacherForm.tsx
+    AttendanceForm.tsx
+    MarksForm.tsx
+    ChartCard.tsx
+    Modal.tsx
+    Toast.tsx
+
+  pages/
+    Login.tsx
+    Register.tsx
+    Dashboard.tsx
+    Students.tsx
+    AddStudent.tsx
+    StudentDetails.tsx
+    Teachers.tsx
+    Courses.tsx
+    Classes.tsx
+    Attendance.tsx
+    Examinations.tsx
+    Marks.tsx
+    Reports.tsx
+    Fees.tsx
+    Timetable.tsx
+    Announcements.tsx
+    UserManagement.tsx
+    Settings.tsx
+
+  services/
+    authService.ts
+    studentService.ts
+    teacherService.ts
+    attendanceService.ts
+    marksService.ts
+    databaseService.ts
+    reportService.ts
+
+  types/
+    student.ts
+    teacher.ts
+    course.ts
+    attendance.ts
+    examination.ts
+    user.ts
+
+  utils/
+    calculations.ts
+    validation.ts
+    date.ts
+    export.ts
+
+  hooks/
+    useStudents.ts
+    useAttendance.ts
+    useAuth.ts
+
+  App.tsx
+  main.tsx
+
+Use reusable components, maintainable code, and clear TypeScript interfaces.
+
+---
+
+# 30. TESTING AND QUALITY ASSURANCE
+
+Test the complete application.
+
+Create and execute test cases for:
+
+1. Administrator login.
+2. Teacher login.
+3. Student login.
+4. Add student.
+5. Edit student.
+6. Delete student.
+7. Search student.
+8. Add teacher.
+9. Create course.
+10. Create class.
+11. Record attendance.
+12. Prevent duplicate attendance.
+13. Enter examination marks.
+14. Calculate percentage.
+15. Calculate grades.
+16. Generate report cards.
+17. Record fee payments.
+18. Generate attendance reports.
+19. Generate academic reports.
+20. Export CSV.
+21. Test PDF generation.
+22. Test role-based permissions.
+23. Test data persistence.
+24. Test invalid form submissions.
+25. Test responsive design.
+
+Fix errors before considering the application complete.
+
+---
+
+# 31. FINAL APPLICATION DELIVERABLES
+
+The completed application must contain:
+
+- Professional login and registration.
+- Admin dashboard.
+- Student management.
+- Teacher management.
+- Course management.
+- Class management.
+- Attendance management.
+- Examination management.
+- Marks and grading.
+- Student report cards.
+- Fee management.
+- Timetable management.
+- Announcements.
+- Notifications.
+- User management.
+- Reports and analytics.
+- Search and filters.
+- CSV and PDF exports.
+- Profile and settings.
+- Role-based access.
+- Responsive design.
+- Data persistence.
+- Input validation.
+- Professional branding.
+
+---
+
+# 32. FINAL INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+Start by analyzing my uploaded Student Management System reference image.
+
+Use it as the main visual design reference.
+
+Build the complete working application, not just a screenshot or static prototype.
+
+Follow these rules:
+
+1. Create every required page.
+2. Implement real working navigation.
+3. Make every button functional.
+4. Connect forms to the data storage layer.
+5. Implement correct calculations.
+6. Use actual records in charts.
+7. Implement search and filtering.
+8. Make all tables interactive.
+9. Implement role-based permissions.
+10. Validate all user inputs.
+11. Maintain consistent UI design.
+12. Make the application responsive.
+13. Do not leave unfinished placeholder pages.
+14. Do not generate fake database connections.
+15. Do not remove existing functionality when adding new features.
+
+If the complete application is too large to generate in one response, build it in stages while maintaining the same project architecture and visual design.
+
+DEVELOPMENT ORDER:
+
+Stage 1: UI design, branding, authentication, routing and dashboard.
+
+Stage 2: Student, teacher, course and class management.
+
+Stage 3: Attendance and examination management.
+
+Stage 4: Marks, grading and report cards.
+
+Stage 5: Fees, timetable and announcements.
+
+Stage 6: User management, reports and analytics.
+
+Stage 7: Database integration, validation and security.
+
+Stage 8: Testing, bug fixing and responsive optimization.
+
+After each stage, ensure existing features continue to work.
+
+FINAL GOAL:
+
+Deliver a complete, professional, modern, responsive, fully functional Student Management System that can be demonstrated and evaluated as a Pearson HND Level 5 Unit 22 Application Development project.
+
+Build the application now using my uploaded reference image as the design guide.

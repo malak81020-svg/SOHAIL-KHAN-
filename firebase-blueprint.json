@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "UserWorkspaceProfile": {
+      "title": "UserWorkspaceProfile",
+      "description": "Authenticated user institution profile and application settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of workspace owner." },
+        "fullName": { "type": "string", "description": "Full name of the user." },
+        "email": { "type": "string", "description": "Email address." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "address": { "type": "string", "description": "Mailing address." },
+        "photoUri": { "type": "string", "description": "Optional profile photo URI." },
+        "institutionName": { "type": "string", "description": "Name of school or college." },
+        "academicYear": { "type": "string", "description": "Active academic year." },
+        "dateFormat": { "type": "string", "description": "Preferred date display format." },
+        "darkMode": { "type": "boolean", "description": "Whether dark mode is enabled." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether in-app notifications are enabled." },
+        "activeRole": { "type": "string", "enum": ["Administrator", "Teacher", "Student"] },
+        "activeLinkedId": { "type": "string", "description": "Optional linked teacher or student ID when previewing role." },
+        "gradeAPlusMin": { "type": "integer", "description": "Minimum percentage for A+." },
+        "gradeAMin": { "type": "integer", "description": "Minimum percentage for A." },
+        "gradeBMin": { "type": "integer", "description": "Minimum percentage for B." },
+        "gradeCMin": { "type": "integer", "description": "Minimum percentage for C." },
+        "gradeDMin": { "type": "integer", "description": "Minimum percentage for D." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "fullName", "email", "institutionName", "academicYear", "activeRole", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student personal, academic, and guardian record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "admissionNumber": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "gender": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "courseId": { "type": "string" },
+        "classId": { "type": "string" },
+        "section": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "programLevel": { "type": "string", "enum": ["Undergraduate", "Postgraduate", "Diploma"] },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Graduated", "Suspended", "Transferred", "Pending"] },
+        "parentName": { "type": "string" },
+        "parentContact": { "type": "string" },
+        "guardianEmail": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "previousSchool": { "type": "string" },
+        "medicalNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "admissionNumber", "rollNumber", "fullName", "email", "courseId", "classId", "academicYear", "status", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty and academic staff record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "qualification": { "type": "string" },
+        "specialization": { "type": "string" },
+        "assignedCourseIds": { "type": "array" },
+        "assignedClassIds": { "type": "array" },
+        "joiningDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "On Leave", "Inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherId", "fullName", "email", "qualification", "specialization", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic program or course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseCode": { "type": "string" },
+        "courseName": { "type": "string" },
+        "description": { "type": "string" },
+        "duration": { "type": "string" },
+        "department": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseCode", "courseName", "department", "status", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Class and section configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "classroom": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "section", "academicYear", "courseId", "capacity", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "classId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Present", "Absent", "Late", "Excused"] },
+        "remarks": { "type": "string" },
+        "recordedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "classId", "date", "status", "recordedBy", "createdAt", "updatedAt"]
+    },
+    "Examination": {
+      "title": "Examination",
+      "description": "Examination schedule and scoring configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "examCode": { "type": "string" },
+        "examName": { "type": "string" },
+        "examType": { "type": "string", "enum": ["Quiz", "Assignment", "Midterm", "Final Examination", "Practical Examination"] },
+        "courseId": { "type": "string" },
+        "classId": { "type": "string" },
+        "subject": { "type": "string" },
+        "examDate": { "type": "string" },
+        "totalMarks": { "type": "integer" },
+        "passingMarks": { "type": "integer" },
+        "academicYear": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "examCode", "examName", "examType", "courseId", "classId", "subject", "examDate", "totalMarks", "passingMarks", "createdAt", "updatedAt"]
+    },
+    "MarkRecord": {
+      "title": "MarkRecord",
+      "description": "Student examination mark and calculated grade.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "examinationId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "subject": { "type": "string" },
+        "obtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string" },
+        "passed": { "type": "boolean" },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "examinationId", "subject", "obtainedMarks", "totalMarks", "percentage", "grade", "passed", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Educational fee invoice and payment ledger.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "feeCode": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "feeType": { "type": "string", "enum": ["Admission Fee", "Tuition Fee", "Examination Fee", "Library Fee", "Other Charges"] },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "paymentDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Paid", "Partially Paid", "Unpaid", "Overdue"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "feeCode", "studentId", "studentName", "feeType", "totalAmount", "paidAmount", "remainingAmount", "dueDate", "status", "createdAt", "updatedAt"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "Weekly class timetable entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "subject": { "type": "string" },
+        "day": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "classroom": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classId", "courseId", "teacherId", "subject", "day", "startTime", "endTime", "classroom", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Institution announcement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "targetRole": { "type": "string", "enum": ["All", "Administrator", "Teacher", "Student"] },
+        "publicationDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Published", "Draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "targetRole", "publicationDate", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "readStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "readStatus", "createdAt", "updatedAt"]
+    },
+    "ManagedUser": {
+      "title": "ManagedUser",
+      "description": "Institution role account entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrator", "Teacher", "Student"] },
+        "linkedEntityId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative action audit trail.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "targetEntity": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorRole", "action", "targetEntity", "details", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspaceProfile" },
+      "description": "Authenticated workspace owner profile and institutional configuration."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student records scoped to authenticated workspace."
+    },
+    "/users/{userId}/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Teacher records scoped to authenticated workspace."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Course records scoped to authenticated workspace."
+    },
+    "/users/{userId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Class and section records scoped to authenticated workspace."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Attendance entries scoped to authenticated workspace."
+    },
+    "/users/{userId}/examinations/{examId}": {
+      "schema": { "$ref": "#/entities/Examination" },
+      "description": "Examinations scoped to authenticated workspace."
+    },
+    "/users/{userId}/marks/{markId}": {
+      "schema": { "$ref": "#/entities/MarkRecord" },
+      "description": "Student marks and grades scoped to authenticated workspace."
+    },
+    "/users/{userId}/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Fee invoices and payments scoped to authenticated workspace."
+    },
+    "/users/{userId}/timetable/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlot" },
+      "description": "Weekly timetable slots scoped to authenticated workspace."
+    },
+    "/users/{userId}/announcements/{annId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Announcements scoped to authenticated workspace."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "In-app notifications scoped to authenticated workspace."
+    },
+    "/users/{userId}/managed_users/{managedUserId}": {
+      "schema": { "$ref": "#/entities/ManagedUser" },
+      "description": "Managed institutional user accounts scoped to authenticated workspace."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit logs scoped to authenticated workspace."
+    }
+  }
+}
